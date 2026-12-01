@@ -29,7 +29,11 @@ public sealed class TramApp
         AppKit.SetStartWithWindows(AppName, _config.StartWithWindows);
         _state = TramState.Loading(_config.Active(DateTime.Now));
 
-        _widget = new Widget("Tram", Build, new WidgetOptions { Menu = BuildMenu });
+        _widget = new Widget("Tram", Build, new WidgetOptions
+        {
+            Menu = BuildMenu,
+            DrawIcon = DrawBubbleIcon, // shown while the widget is dragged off the taskbar (e.g. to another monitor)
+        });
         _widget.Show();
 
         _refreshSeconds = _config.RefreshSeconds;
@@ -144,6 +148,16 @@ public sealed class TramApp
 
     /// <summary>0 = far away (≥ 6 min), 0.5 = 3 min, 1 = at your stop. Continuous, so the dot glides.</summary>
     static float Progress(double m) => (float)(m <= 1 ? 1 : m <= 3 ? 1 - (m - 1) * 0.25 : m <= 6 ? 0.5 - (m - 3) / 6 : 0);
+
+    /// <summary>The drag bubble shows the line badge.</summary>
+    void DrawBubbleIcon(Graphics g, float size)
+    {
+        string line = _state.Remaining(DateTimeOffset.Now).FirstOrDefault()?.Line ?? _state.Tracking.Line ?? "T";
+        var style = new TextStyle(line.Length > 2 ? 10 : 13, 700);
+        var (w, h) = g.MeasureText(line, style);
+        g.FillRoundRect(0, 4, size, size - 8, 6, BadgeYellow);
+        g.Text(line, (size - w) / 2, (size - h) / 2, style, BadgeText);
+    }
 
     static void DrawTrack(Graphics g, float y, float w, float pos, Color status, Theme t, bool active)
     {
