@@ -2,6 +2,8 @@
 
 A Windows 11 taskbar widget with live Prague tram departures from the [Golemio API](https://api.golemio.cz/):
 
+![PragueTramWidget on the taskbar](docs/screenshot.png)
+
 - The line badge, minutes until the tram leaves, and its delay
 - A small route track: the tram's dot moves towards your stop as it approaches
 - Time windows: track a different stop, line or direction depending on the time of day and the day of the week
