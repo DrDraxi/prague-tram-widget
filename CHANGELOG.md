@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v3.2.1] - 2026-12-01
+
+### Changed
+- Picking the widget up and putting it down is animated: the widget morphs into the bubble and back
+- Releasing the bubble anywhere above a monitor drops it onto that monitor's taskbar, next to where you let go. Esc still puts it back
+
 ## [v3.2.0] - 2026-12-01
 
 ### Added
