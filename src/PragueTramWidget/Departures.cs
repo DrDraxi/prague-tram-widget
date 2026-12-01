@@ -1,7 +1,7 @@
 using System.Text.Json;
 using TaskbarWidget;
 
-namespace TramTracker;
+namespace PragueTramWidget;
 
 public sealed record Departure(string Line, string Headsign, string? Platform, string? StopId, DateTimeOffset Time, int? DelayMinutes);
 

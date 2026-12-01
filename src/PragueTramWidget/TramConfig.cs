@@ -1,13 +1,13 @@
 using System.Text.Json.Nodes;
 using TaskbarWidget;
 
-namespace TramTracker;
+namespace PragueTramWidget;
 
 /// <summary>Which stop / line / direction to track, and how far away a tram must be to be worth showing.</summary>
 public sealed record Tracking(string Station, string? Line, string? Direction, int MinMinutes = 0);
 
 /// <summary>
-/// %LOCALAPPDATA%\TramTracker\config.json — same file and format as previous versions:
+/// %LOCALAPPDATA%\PragueTramWidget\config.json — same file and format as previous versions:
 /// flat legacy fields (StationName/LineNumber/Direction) or TimeWindows + DefaultConfig.
 /// Keys are case-insensitive; the file is re-read before every fetch so edits apply without a restart.
 /// </summary>
@@ -17,7 +17,7 @@ public sealed class TramConfig
 
     public TramConfig(string? path = null)
     {
-        _json = new JsonConfig(path ?? Path.Combine(AppKit.DataDir("TramTracker"), "config.json"));
+        _json = new JsonConfig(path ?? Path.Combine(AppKit.DataDir("PragueTramWidget", previousName: "TramTracker"), "config.json"));
         if (!_json.Exists) WriteDefault();
     }
 

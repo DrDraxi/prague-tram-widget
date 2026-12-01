@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v4.0.0] - 2026-12-01
+
+### Changed
+- Renamed to **PragueTramWidget** (was TramTracker), together with the repo (`DrDraxi/prague-tram-widget`) and the exe (`PragueTramWidget-<version>-win-x64.exe`)
+- Settings now live in `%LOCALAPPDATA%\PragueTramWidget`. On first start they're copied from `%LOCALAPPDATA%\TramTracker`, which is left as a backup
+- The old "TramTracker" startup entry is removed; the widget registers itself as "PragueTramWidget"
+
+### Added
+- README
+
 ## [v3.2.1] - 2026-12-01
 
 ### Changed

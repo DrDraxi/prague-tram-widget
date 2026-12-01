@@ -1,6 +1,6 @@
 using TaskbarWidget;
 
-namespace TramTracker;
+namespace PragueTramWidget;
 
 /// <summary>
 /// Taskbar layout:  [ 17 ]  4 min +2
@@ -10,7 +10,7 @@ namespace TramTracker;
 /// </summary>
 public sealed class TramApp
 {
-    const string AppName = "TramTracker";
+    const string AppName = "PragueTramWidget";
     static readonly Color BadgeYellow = Color.Hex("#FFD233");
     static readonly Color BadgeText = Color.Hex("#1A1A1A");
     static readonly TextStyle BadgeStyle = new(12, 700);
@@ -26,6 +26,7 @@ public sealed class TramApp
 
     public void Start()
     {
+        AppKit.SetStartWithWindows("TramTracker", false); // the name before v4
         AppKit.SetStartWithWindows(AppName, _config.StartWithWindows);
         _state = TramState.Loading(_config.Active(DateTime.Now));
 
@@ -222,7 +223,7 @@ public sealed class TramApp
         if (_state.Updated is { } u) lines.Add($"Updated {u:HH:mm:ss}");
         lines.Add("Click to refresh · right-click for options");
 
-        string title = dep != null ? $"{dep.Line} → {dep.Headsign}" : "Tram Tracker";
+        string title = dep != null ? $"{dep.Line} → {dep.Headsign}" : "Prague Tram";
         return (title, string.Join("\n", lines));
     }
 

@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
-using TramTracker;
+using PragueTramWidget;
 
-namespace TramTracker.Tests;
+namespace PragueTramWidget.Tests;
 
 public sealed class TramConfigTests : IDisposable
 {

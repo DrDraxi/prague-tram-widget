@@ -1,6 +1,6 @@
 using TaskbarWidget;
 
-namespace TramTracker;
+namespace PragueTramWidget;
 
 public static class Program
 {

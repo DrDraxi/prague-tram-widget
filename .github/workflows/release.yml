@@ -27,7 +27,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore TramTracker.sln
+        run: dotnet restore PragueTramWidget.sln
 
       - name: Get version from tag
         id: version
@@ -68,7 +68,7 @@ jobs:
       # 1. Build portable single-file exe
       - name: Publish NativeAOT exe
         run: |
-          dotnet publish src/TramTracker/TramTracker.csproj `
+          dotnet publish src/PragueTramWidget/PragueTramWidget.csproj `
             --configuration Release `
             --runtime ${{ env.RID }} `
             -p:Platform=${{ env.PLATFORM }} `
@@ -80,15 +80,15 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           if (-not $tag) { $tag = "dev" }
-          $asset = "TramTracker-$tag-${{ env.RID }}.exe"
-          Copy-Item "publish/single/TramTracker.exe" -Destination $asset
+          $asset = "PragueTramWidget-$tag-${{ env.RID }}.exe"
+          Copy-Item "publish/single/PragueTramWidget.exe" -Destination $asset
           echo "EXE_ASSET=$asset" >> $env:GITHUB_OUTPUT
         id: pkg-exe
 
       # 2. Build portable zip (all files)
       - name: Publish for Zip
         run: |
-          dotnet publish src/TramTracker/TramTracker.csproj `
+          dotnet publish src/PragueTramWidget/PragueTramWidget.csproj `
             --configuration Release `
             --runtime ${{ env.RID }} `
             -p:Platform=${{ env.PLATFORM }} `
@@ -100,7 +100,7 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           if (-not $tag) { $tag = "dev" }
-          $asset = "TramTracker-$tag-${{ env.RID }}.zip"
+          $asset = "PragueTramWidget-$tag-${{ env.RID }}.zip"
           Compress-Archive -Path "publish/zip/*.exe" -DestinationPath $asset
           echo "ZIP_ASSET=$asset" >> $env:GITHUB_OUTPUT
         id: pkg-zip
@@ -123,7 +123,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
-          name: tramtracker-${{ env.RID }}
+          name: praguetramwidget-${{ env.RID }}
           path: |
             ${{ steps.pkg-exe.outputs.EXE_ASSET }}
             ${{ steps.pkg-zip.outputs.ZIP_ASSET }}

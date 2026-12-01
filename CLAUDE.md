@@ -4,26 +4,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Prague Tram Tracker is a Windows taskbar widget that displays real-time Prague public transport arrival times using the Golemio API. It shows a visual route with vehicle position, line number badge, and minutes to arrival. Rendered with Direct2D via the TaskbarWidget submodule and published as a NativeAOT exe.
+PragueTramWidget is a Windows taskbar widget that displays real-time Prague public transport arrival times using the Golemio API. It shows a visual route with vehicle position, line number badge, and minutes to arrival. Rendered with Direct2D via the TaskbarWidget submodule and published as a NativeAOT exe.
 
 ## Build Commands
 
 ```bash
 # Build / run (JIT, fast iteration)
 dotnet build -p:Platform=x64
-dotnet run --project src/TramTracker/TramTracker.csproj -p:Platform=x64
+dotnet run --project src/PragueTramWidget/PragueTramWidget.csproj -p:Platform=x64
 
 # Publish the release exe: NativeAOT, single ~2 MB native file
 # (needs the VS "Desktop development with C++" workload; vswhere.exe must be on PATH)
-dotnet publish src/TramTracker/TramTracker.csproj -c Release -r win-x64 -p:Platform=x64 -o publish
+dotnet publish src/PragueTramWidget/PragueTramWidget.csproj -c Release -r win-x64 -p:Platform=x64 -o publish
 
 # Build against a local taskbar-widget checkout instead of the submodule
-dotnet build src/TramTracker/TramTracker.csproj -p:Platform=x64 -p:TaskbarWidgetDir=../taskbar-widget
+dotnet build src/PragueTramWidget/PragueTramWidget.csproj -p:Platform=x64 -p:TaskbarWidgetDir=../taskbar-widget
 ```
 
 ## Architecture
 
-- **TramTracker** (`src/TramTracker/`): the widget app, .NET 10 NativeAOT
+- **PragueTramWidget** (`src/PragueTramWidget/`): the widget app, .NET 10 NativeAOT
 - **TaskbarWidget** (`lib/taskbar-widget/`): git submodule. Direct2D-rendered taskbar widget toolkit with shared, deterministic cross-widget positioning
 
 After cloning, initialize the submodule:
@@ -32,7 +32,7 @@ git submodule update --init --recursive
 ```
 
 ```
-src/TramTracker/
+src/PragueTramWidget/
 ├── Program.cs      # Entry point: TramApp.Start() + Widget.Run()
 ├── TramApp.cs      # Widget UI (badge, countdown, route track, tooltip, menu), refresh scheduling
 ├── Departures.cs   # Golemio fetch (WinHTTP via TaskbarWidget.Http) + JSON parsing → immutable TramState
@@ -57,7 +57,7 @@ Config supports time windows that switch station/line/direction by time of day:
 
 ### Data Storage
 
-- Config: `%LOCALAPPDATA%\TramTracker\config.json` (re-read before every fetch)
+- Config: `%LOCALAPPDATA%\PragueTramWidget\config.json` (re-read before every fetch)
 - API Key: `GOLEMIO_API_KEY` in a `.env` file next to the exe or in the working directory, or `ApiKey` in config
 - Logs: `%LOCALAPPDATA%\TaskbarWidget\logs\Tram.log` (set `TASKBARWIDGET_LOG=1` for verbose)
 

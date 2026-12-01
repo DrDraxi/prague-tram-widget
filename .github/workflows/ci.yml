@@ -36,17 +36,17 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore TramTracker.sln
+        run: dotnet restore PragueTramWidget.sln
 
       - name: Build (Debug)
-        run: dotnet build TramTracker.sln --configuration Debug --no-restore
+        run: dotnet build PragueTramWidget.sln --configuration Debug --no-restore
 
       - name: Test
-        run: dotnet test src/TramTracker.Tests/TramTracker.Tests.csproj --configuration Debug --no-restore -p:Platform=x64
+        run: dotnet test src/PragueTramWidget.Tests/PragueTramWidget.Tests.csproj --configuration Debug --no-restore -p:Platform=x64
 
       - name: Publish NativeAOT exe (Release x64)
         run: |
-          dotnet publish src/TramTracker/TramTracker.csproj `
+          dotnet publish src/PragueTramWidget/PragueTramWidget.csproj `
             --configuration Release `
             --runtime ${{ env.RID }} `
             -p:Platform=${{ env.PLATFORM }} `
@@ -56,6 +56,6 @@ jobs:
       - name: Upload Portable exe
         uses: actions/upload-artifact@v4
         with:
-          name: TramTracker-portable-${{ env.RID }}
-          path: publish/${{ env.RID }}/TramTracker.exe
+          name: PragueTramWidget-portable-${{ env.RID }}
+          path: publish/${{ env.RID }}/PragueTramWidget.exe
           retention-days: 3
