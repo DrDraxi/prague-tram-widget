@@ -3,7 +3,8 @@ using TaskbarWidget;
 
 namespace PragueTramWidget;
 
-public sealed record Departure(string Line, string Headsign, string? Platform, string? StopId, DateTimeOffset Time, int? DelayMinutes);
+public sealed record Departure(string Line, string Headsign, string? Platform, string? StopId, DateTimeOffset Time, int? DelayMinutes,
+    string? TripId = null, bool? LowFloor = null);
 
 /// <summary>Immutable snapshot of what the widget shows. Countdown values are computed at render time.</summary>
 public sealed record TramState(
@@ -12,6 +13,9 @@ public sealed record TramState(
     DateTime? Updated,
     string? Error)
 {
+    /// <summary>The route to your stop for the first catchable departure (hover card), when it could be looked up.</summary>
+    public Journey? Journey { get; init; }
+
     public static TramState Loading(Tracking t) => new(t, Array.Empty<Departure>(), null, null);
 
     /// <summary>
@@ -159,7 +163,12 @@ public static class Golemio
                 && dl.TryGetProperty("minutes", out var m) && m.ValueKind == JsonValueKind.Number)
                 delay = m.GetInt32();
 
-            list.Add(new Departure(line, headsign, platform, stopId, time.Value, delay));
+            string? tripId = Get(d, "trip", "id");
+            bool? lowFloor = d.TryGetProperty("trip", out var trip) && trip.ValueKind == JsonValueKind.Object
+                && trip.TryGetProperty("is_wheelchair_accessible", out var wa) && wa.ValueKind is JsonValueKind.True or JsonValueKind.False
+                ? wa.GetBoolean() : null;
+
+            list.Add(new Departure(line, headsign, platform, stopId, time.Value, delay, tripId, lowFloor));
         }
         return list;
     }

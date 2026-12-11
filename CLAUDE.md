@@ -34,15 +34,17 @@ git submodule update --init --recursive
 ```
 src/PragueTramWidget/
 ├── Program.cs      # Entry point: TramApp.Start() + Widget.Run()
-├── TramApp.cs      # Widget UI (badge, countdown, route track, tooltip, menu), refresh scheduling
+├── TramApp.cs      # Widget UI (badge, countdown, route track, hover card, menu), refresh scheduling
 ├── Departures.cs   # Golemio fetch (WinHTTP via TaskbarWidget.Http) + JSON parsing → immutable TramState
+├── Journey.cs      # Trip stop list + vehicle position → the stops from the tram to your stop (hover card)
 └── TramConfig.cs   # config.json (case-insensitive), time windows, API key lookup
 ```
 
 - Fetches run on the thread pool and post an immutable `TramState` back to the UI thread (`widget.Post`).
 - Golemio returns at most 100 departures and has no line filter, so `Golemio.Fetch` finds the platform (stop id) the tracked line leaves from (station board, then platform-by-platform) and then queries only that platform (`ids=`), which covers ~2 hours.
 - The countdown and vehicle position are computed at render time from the departure timestamp, with a repaint every 5 s.
-- A failed fetch keeps the last good data, and the error is shown in the tooltip.
+- A failed fetch keeps the last good data, and the error is shown in the hover card.
+- The hover card (`Element.Flyout`) draws the route from `/v2/gtfs/trips/{id}` (cached per trip) and `/v2/vehiclepositions/{id}`, plus the config's other entries (`TramConfig.All()`), fetched about once a minute.
 
 ### Time-Based Configuration
 

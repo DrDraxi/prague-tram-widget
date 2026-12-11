@@ -68,6 +68,23 @@ public sealed class TramConfig
         return Read(_json.Root);
     }
 
+    /// <summary>
+    /// Every tracking target in the file (each time window, then DefaultConfig), without duplicates, in file
+    /// order. The hover card lists the ones that aren't active right now.
+    /// </summary>
+    public IReadOnlyList<Tracking> All()
+    {
+        var list = new List<Tracking>();
+        if (JsonConfig.Find(_json.Root, "TimeWindows") is JsonArray windows && windows.Count > 0)
+        {
+            foreach (var node in windows)
+                if (node is JsonObject w && JsonConfig.Find(w, "StationName") != null) list.Add(Read(w));
+            if (JsonConfig.Find(_json.Root, "DefaultConfig") is JsonObject def) list.Add(Read(def));
+        }
+        else list.Add(Read(_json.Root));
+        return list.Distinct().ToList();
+    }
+
     static readonly string[] DayNames = { "sun", "mon", "tue", "wed", "thu", "fri", "sat" };
 
     /// <summary>

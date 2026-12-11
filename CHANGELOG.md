@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v4.1.0] - 2026-12-11
+
+### Added
+- A new hover card in place of the text tooltip. On the left is the tram you're tracking: line, direction, stop and platform, minutes and time with the delay, "Leave in N min" (from `MinMinutes`), the stops from where the tram is now to your stop with predicted times, and the next three departures
+- On the right, "Also in your config": a small card for every other entry in `config.json` (other time windows and `DefaultConfig`), each with its next tram, when to leave and a mini track. They refresh about once a minute
+
 ## [v4.0.1] - 2026-12-02
 
 ### Fixed
